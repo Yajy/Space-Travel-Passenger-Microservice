@@ -1,21 +1,17 @@
 package com.example.demo.helper;
-
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import java.util.List;
 
 public class PasswordManager {
-    public static String hashPassword(String password, String email) {
 
-        String raw = password + email;
-        int len = email.length();
-        char[] rawArray = raw.toCharArray();
-        for ( int i = 0; i < rawArray.length; i++ ) {
-            rawArray[i] = (char)(rawArray[i] + len);
-        }
+    private static final BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
 
-        return new String(rawArray);
+    public static String hashPassword(String password) {
+
+        return encoder.encode(password);
     }
 
-    public static boolean verifyPassword(String password, String hashedPassword, String email) {
-        return hashPassword(password,email).equals(hashedPassword);
+    public static boolean verifyPassword(String password, String hashedPassword) {
+        return encoder.matches(password, hashedPassword);
     }
 }

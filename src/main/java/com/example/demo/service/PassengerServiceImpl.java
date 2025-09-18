@@ -23,7 +23,7 @@ public class PassengerServiceImpl implements PassengerService {
             throw new PassengerException("Email already exists");
         }
 
-        String hashedPassword = PasswordManager.hashPassword(passenger.getPassword(),passenger.getEmail());
+        String hashedPassword = PasswordManager.hashPassword(passenger.getPassword());
         passenger.setPassword(hashedPassword);
         return passengerRepository.save(passenger);
     }
@@ -31,9 +31,8 @@ public class PassengerServiceImpl implements PassengerService {
 
     @Override
     public Passenger authenticatePassenger(String email, String password) {
-        String hashedPassword = PasswordManager.hashPassword(password,email);
         Passenger passenger = passengerRepository.findByEmail(email)
-            .filter(p -> p.getPassword().equals(hashedPassword))
+            .filter(p -> PasswordManager.verifyPassword(password, p.getPassword()))
             .orElseThrow(() -> new PassengerException("Invalid email or password"));
 
         // Update status to 1 (logged in)

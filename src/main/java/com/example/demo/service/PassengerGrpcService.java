@@ -68,6 +68,7 @@ public class PassengerGrpcService extends PassengerServiceGrpc.PassengerServiceI
 
             AuthenticatePassengerResponse response = AuthenticatePassengerResponse.newBuilder()
                     .setSuccess(passenger != null)
+                    .setPassengerId(passenger.getId())
                     .build();
 
             responseObserver.onNext(response);
